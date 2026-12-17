@@ -38,6 +38,6 @@
 		"typedoc": "^0.28.20",
 		"typedoc-plugin-markdown": "4.11.0",
 		"typescript": "^6.0.3",
-		"vite": "^8.1.6"
+		"vite": "^8.1.7"
 	}
 }
