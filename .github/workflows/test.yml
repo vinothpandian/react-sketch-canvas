@@ -28,24 +28,16 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
-          cache: pnpm
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Cache Playwright browsers
-        id: playwright-cache
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/ms-playwright
-          key: ${{ matrix.os }}-playwright-${{ hashFiles('pnpm-lock.yaml') }}
-
-      - name: Install Playwright system dependencies
-        run: pnpm --filter react-sketch-canvas exec playwright install-deps chromium firefox
-
+      # Uncached on purpose: downloading takes ~9s, while saving the cache alone
+      # took ~5s and entries rarely outlive GitHub's 7-day eviction. The runner
+      # image already ships the system libraries these browsers need, and
+      # Playwright names any missing library at launch.
       - name: Install Playwright browsers
-        if: steps.playwright-cache.outputs.cache-hit != 'true'
-        run: pnpm --filter react-sketch-canvas exec playwright install chromium firefox
+        run: pnpm --filter react-sketch-canvas exec playwright install --only-shell chromium firefox
 
       - name: Lint
         run: pnpm lint
