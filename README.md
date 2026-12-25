@@ -120,7 +120,7 @@ const Canvas = class extends React.Component {
 | strokeWidth                        | PropTypes.number  | 4                     | Pen stroke size                                                                                     |
 | eraserWidth                        | PropTypes.number  | 8                     | Erase size                                                                                          |
 | allowOnlyPointerType               | PropTypes.string  | all                   | allow pointer type ("all"/"mouse"/"pen"/"touch")                                                    |
-| onChange                           | PropTypes.func    |                       | Returns the current sketch path in `CanvasPath` type on every path change                           |
+| onChange                           | PropTypes.func    |                       | Returns the current sketch path in `CanvasPath` type on every path change; can fire repeatedly during a stroke, so debounce before saving |
 | onStroke                           | PropTypes.func    |                       | Returns the the last stroke path and whether it is an eraser stroke on every pointer up event       |
 | style                              | PropTypes.object  | false                 | Add CSS styling as CSS-in-JS object                                                                 |
 | svgStyle                           | PropTypes.object  | {}                    | Add CSS styling as CSS-in-JS object for the SVG                                                     |

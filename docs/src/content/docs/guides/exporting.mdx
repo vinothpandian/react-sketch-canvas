@@ -96,6 +96,60 @@ export function SaveLoad() {
   `loadPaths()` appends to the existing strokes. Call `resetCanvas()` first if you want to replace the current drawing instead of adding to it.
 </Callout>
 
+### Autosave
+
+`onChange` receives the whole drawing and can fire on every animation frame while a stroke is being drawn, so debounce it before writing it anywhere. `onStroke` fires once per stroke, but not on undo, redo, clear, reset, or `loadPaths`, so it is not enough to keep a saved copy current.
+
+```tsx twoslash title="Debounced autosave"
+import React, { useCallback, useEffect, useRef } from "react";
+import {
+  ReactSketchCanvas,
+  type CanvasPath,
+  type ReactSketchCanvasRef,
+} from "react-sketch-canvas";
+
+// ---cut---
+export function Autosave() {
+  const canvasRef = useRef<ReactSketchCanvasRef>(null);
+  const timer = useRef<number | undefined>(undefined);
+  const pending = useRef<CanvasPath[] | null>(null);
+  const restored = useRef(false);
+
+  const save = useCallback(() => {
+    window.clearTimeout(timer.current);
+    if (!pending.current) return;
+    localStorage.setItem("sketch", JSON.stringify(pending.current));
+    pending.current = null;
+  }, []);
+
+  useEffect(() => {
+    const raw = localStorage.getItem("sketch");
+    if (raw) {
+      canvasRef.current?.resetCanvas();
+      canvasRef.current?.loadPaths(JSON.parse(raw) as CanvasPath[]);
+    }
+    restored.current = true;
+    window.addEventListener("pagehide", save);
+    return () => {
+      window.removeEventListener("pagehide", save);
+      save(); // don't leave a pending save behind on unmount
+      restored.current = false;
+    };
+  }, [save]);
+
+  const autosave = (paths: CanvasPath[]) => {
+    if (!restored.current) return; // skip the empty call made on mount
+    pending.current = paths;
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(save, 500); // [!code highlight]
+  };
+
+  return <ReactSketchCanvas ref={canvasRef} onChange={autosave} />;
+}
+```
+
+The save runs after 500 ms without a change, and also on unmount and `pagehide`. A crash or force-quit can still lose the latest changes. Restoring counts as an undo step, so undoing it saves an empty canvas. If you save to a server, set `restored` only after the restore finishes, and don't rely on an ordinary request completing during `pagehide`.
+
 ## Exporting with a background
 
 Set `exportWithBackgroundImage` on the canvas to include the configured `backgroundImage` in raster exports. Use this when consumers need a PNG or JPEG that shows both the drawing and the background.
