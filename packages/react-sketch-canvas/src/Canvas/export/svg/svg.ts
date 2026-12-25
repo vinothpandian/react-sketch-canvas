@@ -48,15 +48,35 @@ function namespaceSvgInternalIds(svgCanvas: SVGElement, id: string): void {
 		element.setAttribute("id", nextId);
 	}
 
+	// The canvas writes "#id" and "url(#id)", which are looked up directly.
+	// Scanning every id for every attribute is quadratic on large drawings.
 	const rewriteAttributeValue = (value: string): string => {
+		if (value.startsWith("#")) {
+			const nextId = idMap.get(value.slice(1));
+
+			if (nextId !== undefined) {
+				return `#${nextId}`;
+			}
+		}
+
+		if (value.startsWith("url(#") && value.endsWith(")")) {
+			const nextId = idMap.get(value.slice(5, -1));
+
+			if (nextId !== undefined) {
+				return `url(#${nextId})`;
+			}
+		}
+
+		// Caller-supplied colors can embed a reference in a longer value, such as
+		// "url(#id) red". Only those pay for the scan.
+		if (!value.includes(`url(#${id}__`)) {
+			return value;
+		}
+
 		let nextValue = value;
 
 		for (const [currentId, nextId] of idMap) {
 			nextValue = nextValue.replaceAll(`url(#${currentId})`, `url(#${nextId})`);
-
-			if (nextValue === `#${currentId}`) {
-				nextValue = `#${nextId}`;
-			}
 		}
 
 		return nextValue;
