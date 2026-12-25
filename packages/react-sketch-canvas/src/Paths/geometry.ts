@@ -282,10 +282,40 @@ export function doesEraserStrokeHitStroke({
 	const eraserSegments = strokeSegments(eraser);
 	const targetSegments = strokeSegments(stroke);
 
-	return eraserSegments.some((eraserSegment) =>
-		targetSegments.some(
-			(targetSegment) =>
-				distanceBetweenSegments(eraserSegment, targetSegment) <= threshold,
-		),
-	);
+	// Segments further apart than this along either axis cannot be within the
+	// threshold. The extra pixel keeps floating-point rounding from dropping
+	// pairs that sit exactly at the threshold.
+	const reach = threshold + 1;
+
+	return eraserSegments.some((eraserSegment) => {
+		const [start, end] = eraserSegment;
+		const minX = Math.min(start.x, end.x) - reach;
+		const maxX = Math.max(start.x, end.x) + reach;
+		const minY = Math.min(start.y, end.y) - reach;
+		const maxY = Math.max(start.y, end.y) + reach;
+
+		if (
+			minX > strokeBox.maxX ||
+			maxX < strokeBox.minX ||
+			minY > strokeBox.maxY ||
+			maxY < strokeBox.minY
+		) {
+			return false;
+		}
+
+		return targetSegments.some((targetSegment) => {
+			const [from, to] = targetSegment;
+
+			if (
+				(from.x < minX && to.x < minX) ||
+				(from.x > maxX && to.x > maxX) ||
+				(from.y < minY && to.y < minY) ||
+				(from.y > maxY && to.y > maxY)
+			) {
+				return false;
+			}
+
+			return distanceBetweenSegments(eraserSegment, targetSegment) <= threshold;
+		});
+	});
 }
