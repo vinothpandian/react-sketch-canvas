@@ -55,19 +55,22 @@ function Source({ code, title, highlight, onShow }: SourceProps) {
 
 	if (!highlight) return plain;
 
+	// A variable, not an inline literal: `defaultValue` reaches the underlying
+	// hook and is shown while it loads, but the prop type does not declare it.
+	const options = {
+		themes: {
+			light: "github-light",
+			dark: "github-dark",
+		},
+		defaultValue: plain,
+	} as const;
+
 	return (
 		<DynamicCodeBlock
 			code={code}
 			codeblock={{ title }}
 			lang="tsx"
-			options={{
-				themes: {
-					light: "github-light",
-					dark: "github-dark",
-				},
-				// Shown until the highlighter has loaded.
-				defaultValue: plain,
-			}}
+			options={options}
 		/>
 	);
 }
