@@ -234,7 +234,7 @@ needs to select or label a specific canvas element.
 
 > `optional` **onChange?**: (`updatedPaths`) => `void`
 
-Defined in: [ReactSketchCanvas/types.ts:65](https://github.com/vinothpandian/react-sketch-canvas/blob/main/packages/react-sketch-canvas/src/ReactSketchCanvas/types.ts#L65)
+Defined in: [ReactSketchCanvas/types.ts:67](https://github.com/vinothpandian/react-sketch-canvas/blob/main/packages/react-sketch-canvas/src/ReactSketchCanvas/types.ts#L67)
 
 Called whenever the rendered path list changes.
 
@@ -254,8 +254,10 @@ Nothing.
 
 #### Remarks
 
-Use this callback to persist drawings as the user sketches. The callback is
-invoked after strokes, undo, redo, clear, reset, and `loadPaths` updates.
+The callback is invoked after strokes, undo, redo, clear, reset, and
+`loadPaths` updates. While a stroke is being drawn it can fire on every
+animation frame, each time with the complete path list. Debounce it before
+saving drawings to storage or a server.
 
 ***
 
@@ -263,7 +265,7 @@ invoked after strokes, undo, redo, clear, reset, and `loadPaths` updates.
 
 > `optional` **onStroke?**: (`path`, `isEraser`) => `void`
 
-Defined in: [ReactSketchCanvas/types.ts:78](https://github.com/vinothpandian/react-sketch-canvas/blob/main/packages/react-sketch-canvas/src/ReactSketchCanvas/types.ts#L78)
+Defined in: [ReactSketchCanvas/types.ts:80](https://github.com/vinothpandian/react-sketch-canvas/blob/main/packages/react-sketch-canvas/src/ReactSketchCanvas/types.ts#L80)
 
 Called when the user completes a stroke.
 
@@ -346,7 +348,7 @@ false
 
 > `optional` **strokeColor?**: `string`
 
-Defined in: [ReactSketchCanvas/types.ts:88](https://github.com/vinothpandian/react-sketch-canvas/blob/main/packages/react-sketch-canvas/src/ReactSketchCanvas/types.ts#L88)
+Defined in: [ReactSketchCanvas/types.ts:90](https://github.com/vinothpandian/react-sketch-canvas/blob/main/packages/react-sketch-canvas/src/ReactSketchCanvas/types.ts#L90)
 
 Color used for drawing strokes.
 
@@ -367,7 +369,7 @@ RGB values, and CSS variables.
 
 > `optional` **strokeWidth?**: `number`
 
-Defined in: [ReactSketchCanvas/types.ts:97](https://github.com/vinothpandian/react-sketch-canvas/blob/main/packages/react-sketch-canvas/src/ReactSketchCanvas/types.ts#L97)
+Defined in: [ReactSketchCanvas/types.ts:99](https://github.com/vinothpandian/react-sketch-canvas/blob/main/packages/react-sketch-canvas/src/ReactSketchCanvas/types.ts#L99)
 
 Width of drawing strokes in pixels.
 
@@ -480,7 +482,7 @@ Accepts any valid CSS width value, such as `"600px"`, `"100%"`, or
 
 > `optional` **withTimestamp?**: `boolean`
 
-Defined in: [ReactSketchCanvas/types.ts:108](https://github.com/vinothpandian/react-sketch-canvas/blob/main/packages/react-sketch-canvas/src/ReactSketchCanvas/types.ts#L108)
+Defined in: [ReactSketchCanvas/types.ts:110](https://github.com/vinothpandian/react-sketch-canvas/blob/main/packages/react-sketch-canvas/src/ReactSketchCanvas/types.ts#L110)
 
 Whether strokes should include start and end timestamps.
 
