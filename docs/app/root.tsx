@@ -2,6 +2,7 @@ import { RootProvider } from "fumadocs-ui/provider/react-router";
 import type { LinksFunction } from "react-router";
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
 import { withDocsBasePath } from "~/lib/site-paths";
+import LazySearchDialog from "../src/components/LazySearchDialog";
 import stylesheet from "./styles.css?url";
 
 export const links: LinksFunction = () => [
@@ -27,10 +28,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
 			<body>
 				<RootProvider
 					search={{
-						options: {
-							type: "static",
-							api: withDocsBasePath("/api/search"),
-						},
+						preload: false,
+						SearchDialog: LazySearchDialog,
 					}}
 				>
 					{children}
