@@ -1,4 +1,5 @@
-import { IconArrowRight, IconBrandGithub } from "@tabler/icons-react";
+import IconArrowRight from "@tabler/icons-react/dist/esm/icons/IconArrowRight.mjs";
+import IconBrandGithub from "@tabler/icons-react/dist/esm/icons/IconBrandGithub.mjs";
 import { withDocsBasePath } from "../../app/lib/site-paths";
 import logo from "../assets/logo.svg";
 
