@@ -256,6 +256,9 @@ Nothing.
 
 Use this callback to persist drawings as the user sketches. The callback is
 invoked after strokes, undo, redo, clear, reset, and `loadPaths` updates.
+It is not called on mount. `clearCanvas`, `resetCanvas`, and `loadPaths`
+calls still notify when the resulting list is empty, even if the canvas was
+already empty.
 
 ***
 
