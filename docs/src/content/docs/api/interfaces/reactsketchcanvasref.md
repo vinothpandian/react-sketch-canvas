@@ -5,7 +5,7 @@ prev: false
 title: "ReactSketchCanvasRef"
 ---
 
-Defined in: [ReactSketchCanvas/types.ts:120](https://github.com/vinothpandian/react-sketch-canvas/blob/main/packages/react-sketch-canvas/src/ReactSketchCanvas/types.ts#L120)
+Defined in: [ReactSketchCanvas/types.ts:125](https://github.com/vinothpandian/react-sketch-canvas/blob/main/packages/react-sketch-canvas/src/ReactSketchCanvas/types.ts#L125)
 
 Imperative ref API exposed by [ReactSketchCanvas](/api/variables/reactsketchcanvas/).
 
@@ -24,7 +24,7 @@ from parent components.
 
 > **clearCanvas**: () => `void`
 
-Defined in: [ReactSketchCanvas/types.ts:142](https://github.com/vinothpandian/react-sketch-canvas/blob/main/packages/react-sketch-canvas/src/ReactSketchCanvas/types.ts#L142)
+Defined in: [ReactSketchCanvas/types.ts:147](https://github.com/vinothpandian/react-sketch-canvas/blob/main/packages/react-sketch-canvas/src/ReactSketchCanvas/types.ts#L147)
 
 Remove all paths from the canvas while preserving history.
 
@@ -46,7 +46,7 @@ history.
 
 > **eraseMode**: (`erase`) => `void`
 
-Defined in: [ReactSketchCanvas/types.ts:131](https://github.com/vinothpandian/react-sketch-canvas/blob/main/packages/react-sketch-canvas/src/ReactSketchCanvas/types.ts#L131)
+Defined in: [ReactSketchCanvas/types.ts:136](https://github.com/vinothpandian/react-sketch-canvas/blob/main/packages/react-sketch-canvas/src/ReactSketchCanvas/types.ts#L136)
 
 Switch between drawing and erasing.
 
@@ -114,7 +114,7 @@ depends on the `exportWithBackgroundImage` prop.
 
 > **exportPaths**: () => `Promise`\<[`CanvasPath`](/api/interfaces/canvaspath/)[]\>
 
-Defined in: [ReactSketchCanvas/types.ts:171](https://github.com/vinothpandian/react-sketch-canvas/blob/main/packages/react-sketch-canvas/src/ReactSketchCanvas/types.ts#L171)
+Defined in: [ReactSketchCanvas/types.ts:176](https://github.com/vinothpandian/react-sketch-canvas/blob/main/packages/react-sketch-canvas/src/ReactSketchCanvas/types.ts#L176)
 
 Export the current path data.
 
@@ -159,7 +159,7 @@ background handling has been applied.
 
 > **getSketchingTime**: () => `Promise`\<`number`\>
 
-Defined in: [ReactSketchCanvas/types.ts:192](https://github.com/vinothpandian/react-sketch-canvas/blob/main/packages/react-sketch-canvas/src/ReactSketchCanvas/types.ts#L192)
+Defined in: [ReactSketchCanvas/types.ts:197](https://github.com/vinothpandian/react-sketch-canvas/blob/main/packages/react-sketch-canvas/src/ReactSketchCanvas/types.ts#L197)
 
 Get the total active drawing time in milliseconds.
 
@@ -180,7 +180,7 @@ between strokes is not included.
 
 > **loadPaths**: (`paths`) => `void`
 
-Defined in: [ReactSketchCanvas/types.ts:182](https://github.com/vinothpandian/react-sketch-canvas/blob/main/packages/react-sketch-canvas/src/ReactSketchCanvas/types.ts#L182)
+Defined in: [ReactSketchCanvas/types.ts:187](https://github.com/vinothpandian/react-sketch-canvas/blob/main/packages/react-sketch-canvas/src/ReactSketchCanvas/types.ts#L187)
 
 Append paths to the canvas.
 
@@ -209,7 +209,7 @@ of the current path list and become part of undo/redo history.
 
 > **redo**: () => `void`
 
-Defined in: [ReactSketchCanvas/types.ts:162](https://github.com/vinothpandian/react-sketch-canvas/blob/main/packages/react-sketch-canvas/src/ReactSketchCanvas/types.ts#L162)
+Defined in: [ReactSketchCanvas/types.ts:167](https://github.com/vinothpandian/react-sketch-canvas/blob/main/packages/react-sketch-canvas/src/ReactSketchCanvas/types.ts#L167)
 
 Restore the next history entry after an undo.
 
@@ -230,7 +230,7 @@ unchanged.
 
 > **resetCanvas**: () => `void`
 
-Defined in: [ReactSketchCanvas/types.ts:202](https://github.com/vinothpandian/react-sketch-canvas/blob/main/packages/react-sketch-canvas/src/ReactSketchCanvas/types.ts#L202)
+Defined in: [ReactSketchCanvas/types.ts:207](https://github.com/vinothpandian/react-sketch-canvas/blob/main/packages/react-sketch-canvas/src/ReactSketchCanvas/types.ts#L207)
 
 Remove all paths and clear undo/redo history.
 
@@ -251,7 +251,7 @@ clearing action.
 
 > **undo**: () => `void`
 
-Defined in: [ReactSketchCanvas/types.ts:152](https://github.com/vinothpandian/react-sketch-canvas/blob/main/packages/react-sketch-canvas/src/ReactSketchCanvas/types.ts#L152)
+Defined in: [ReactSketchCanvas/types.ts:157](https://github.com/vinothpandian/react-sketch-canvas/blob/main/packages/react-sketch-canvas/src/ReactSketchCanvas/types.ts#L157)
 
 Restore the previous history entry.
 

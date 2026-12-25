@@ -2,6 +2,38 @@ import { describe, expect, it } from "vitest";
 import { getCanvasWithViewBox } from "../../../../../src/Canvas/export/core/dom";
 
 describe("canvas export DOM helpers", () => {
+	it("clones into an inert document so image hrefs are not refetched", () => {
+		const wrapper = document.createElement("div");
+		wrapper.innerHTML = `<svg id="sketch"><image href="https://example.com/bg.png"></image></svg>`;
+
+		const { svgCanvas } = getCanvasWithViewBox(wrapper);
+		const owner = svgCanvas.ownerDocument;
+
+		expect(owner).not.toBe(document);
+		expect(owner.defaultView).toBeNull();
+		expect(svgCanvas.querySelector("image")?.ownerDocument).toBe(owner);
+	});
+
+	it("serializes masks and namespaced attributes like the live markup, without mutating it", () => {
+		const wrapper = document.createElement("div");
+		Object.defineProperties(wrapper, {
+			offsetWidth: { value: 320 },
+			offsetHeight: { value: 180 },
+		});
+		wrapper.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><pattern id="a__background"><image xlink:href="data:image/png;base64,AAAA" preserveAspectRatio="none"></image></pattern><mask id="a__eraser-mask-0"><use href="#a__mask-background" xlink:href="#a__mask-background"></use></mask></defs><g mask="url(#a__eraser-mask-0)" style="pointer-events: none;"><path d="M 0 0 L 1 1"></path></g></svg>`;
+		const live = wrapper.firstElementChild as SVGElement;
+		const before = live.outerHTML;
+		const expected = live.cloneNode(true) as SVGElement;
+		expected.setAttribute("viewBox", "0 0 320 180");
+		expected.setAttribute("width", "320");
+		expected.setAttribute("height", "180");
+
+		const { svgCanvas } = getCanvasWithViewBox(wrapper);
+
+		expect(svgCanvas.outerHTML).toBe(expected.outerHTML);
+		expect(live.outerHTML).toBe(before);
+	});
+
 	it("clones the svg and applies explicit width, height, and viewBox", () => {
 		const wrapper = document.createElement("div");
 		Object.defineProperties(wrapper, {

@@ -15,7 +15,11 @@ type GetCanvasWithViewBoxReturns = {
 export function getCanvasWithViewBox(
 	canvas: HTMLDivElement,
 ): GetCanvasWithViewBoxReturns {
-	const svgCanvas = canvas.firstChild?.cloneNode(true) as SVGElement;
+	// Clone into an inert document: a clone owned by the live document loads its
+	// `<image href>` again, which can re-download a cross-origin background.
+	const svgCanvas = document.implementation
+		.createHTMLDocument()
+		.importNode(canvas.firstChild as SVGElement, true);
 	const width = canvas.offsetWidth;
 	const height = canvas.offsetHeight;
 

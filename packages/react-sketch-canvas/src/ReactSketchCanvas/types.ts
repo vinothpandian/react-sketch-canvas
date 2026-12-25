@@ -56,8 +56,10 @@ export interface ReactSketchCanvasProps
 	 * Called whenever the rendered path list changes.
 	 *
 	 * @remarks
-	 * Use this callback to persist drawings as the user sketches. The callback is
-	 * invoked after strokes, undo, redo, clear, reset, and `loadPaths` updates.
+	 * The callback is invoked after strokes, undo, redo, clear, reset, and
+	 * `loadPaths` updates. While a stroke is being drawn it can fire on every
+	 * animation frame, each time with the complete path list. Debounce it before
+	 * saving drawings to storage or a server.
 	 * It is not called on mount. `clearCanvas`, `resetCanvas`, and `loadPaths`
 	 * calls still notify when the resulting list is empty, even if the canvas was
 	 * already empty.
