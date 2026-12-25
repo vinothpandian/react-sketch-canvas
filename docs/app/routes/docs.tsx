@@ -69,7 +69,7 @@ export default function Page({ loaderData }: Route.ComponentProps) {
 		useFumadocsLoader(loaderData);
 
 	return (
-		<DocsLayout {...baseOptions()} tree={pageTree}>
+		<DocsLayout {...baseOptions()} sidebar={{ prefetch: true }} tree={pageTree}>
 			{clientLoader.useContent(path, {
 				markdownurl,
 				githuburl,
