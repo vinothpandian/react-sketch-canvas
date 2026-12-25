@@ -133,6 +133,12 @@ export async function exportImageFromSvg({
 		exportHeight,
 		preserveAspectRatio: preserveBackgroundImageAspectRatio,
 	});
+	// Start the background request now so it overlaps the stroke layer work.
+	// Not Promise.all: a failure here must not pre-empt a stroke or canvas error,
+	// so it is only surfaced where the layer is awaited below.
+	const backgroundLayerPromise = loadBackgroundLayer(backgroundLayerPlan);
+	backgroundLayerPromise.catch(() => {});
+
 	const preparedSvg = prepareStrokeSvgForRasterExport({
 		id,
 		svgCanvas,
@@ -165,7 +171,7 @@ export async function exportImageFromSvg({
 		context.fillRect(0, 0, exportWidth, exportHeight);
 	}
 
-	const backgroundLayer = await loadBackgroundLayer(backgroundLayerPlan);
+	const backgroundLayer = await backgroundLayerPromise;
 
 	if (backgroundLayer && backgroundLayerPlan.kind !== "none") {
 		drawBackgroundLayer({

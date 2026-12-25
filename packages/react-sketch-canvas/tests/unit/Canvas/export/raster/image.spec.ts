@@ -232,7 +232,7 @@ describe("exportImageFromSvg", () => {
 			exportWithBackgroundImage: true,
 		});
 
-		const [strokeImage, backgroundLayer] = MockImage.instances;
+		const [backgroundLayer, strokeImage] = MockImage.instances;
 		const serializedSvg = decodeSvgDataUri(strokeImage.src);
 
 		expect(serializedSvg).not.toContain("canvas__background");
@@ -270,7 +270,7 @@ describe("exportImageFromSvg", () => {
 			exportWithBackgroundImage: true,
 		});
 
-		const [strokeImage, backgroundLayer] = MockImage.instances;
+		const [backgroundLayer, strokeImage] = MockImage.instances;
 		const serializedSvg = decodeSvgDataUri(strokeImage.src);
 
 		expect(MockImage.instances).toHaveLength(2);
@@ -313,7 +313,7 @@ describe("exportImageFromSvg", () => {
 			preserveBackgroundImageAspectRatio: "xMidYMid slice",
 		});
 
-		const [, backgroundLayer] = MockImage.instances;
+		const [backgroundLayer] = MockImage.instances;
 
 		expect(drawImage).toHaveBeenNthCalledWith(
 			1,
@@ -350,7 +350,7 @@ describe("exportImageFromSvg", () => {
 			preserveBackgroundImageAspectRatio: "xMidYMid slice",
 		});
 
-		const [, backgroundLayer] = MockImage.instances;
+		const [backgroundLayer] = MockImage.instances;
 		const backgroundSvg = decodeUrlEncodedSvgDataUri(backgroundLayer.src);
 
 		expect(backgroundSvg).toContain('width="600"');
