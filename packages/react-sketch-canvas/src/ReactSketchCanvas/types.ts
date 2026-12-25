@@ -60,6 +60,9 @@ export interface ReactSketchCanvasProps
 	 * `loadPaths` updates. While a stroke is being drawn it can fire on every
 	 * animation frame, each time with the complete path list. Debounce it before
 	 * saving drawings to storage or a server.
+	 * It is not called on mount. `clearCanvas`, `resetCanvas`, and `loadPaths`
+	 * calls still notify when the resulting list is empty, even if the canvas was
+	 * already empty.
 	 *
 	 * @param updatedPaths - Complete current path list.
 	 * @returns Nothing.

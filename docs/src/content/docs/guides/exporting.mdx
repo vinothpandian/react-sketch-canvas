@@ -138,7 +138,7 @@ export function Autosave() {
   }, [save]);
 
   const autosave = (paths: CanvasPath[]) => {
-    if (!restored.current) return; // skip the empty call made on mount
+    if (!restored.current) return; // ignore changes until the restore has run
     pending.current = paths;
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(save, 500); // [!code highlight]

@@ -95,7 +95,13 @@ export function useSketchCanvasController({
 		);
 	}, [isDrawing, state.lastCompletedStroke]);
 
+	// Compare against the last reported list so mounting stays silent. A
+	// "skip first run" flag would not survive StrictMode's repeated effects.
+	const reportedPathsRef = React.useRef(currentPaths);
 	React.useEffect(() => {
+		if (reportedPathsRef.current === currentPaths) return;
+
+		reportedPathsRef.current = currentPaths;
 		onChangeRef.current(currentPaths);
 	}, [currentPaths]);
 
