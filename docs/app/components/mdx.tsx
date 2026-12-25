@@ -1,22 +1,20 @@
-import {
-	IconBook2,
-	IconCode,
-	IconDeviceDesktop,
-	IconDownload,
-	IconEraser,
-	IconGauge,
-	IconHistory,
-	IconLayoutGrid,
-	IconLayoutRows,
-	IconPencil,
-	IconPhoto,
-	IconPlayerPlay,
-	IconPointer,
-	IconResize,
-	IconRotate,
-	IconSignature,
-	IconSunMoon,
-} from "@tabler/icons-react";
+import IconBook2 from "@tabler/icons-react/dist/esm/icons/IconBook2.mjs";
+import IconCode from "@tabler/icons-react/dist/esm/icons/IconCode.mjs";
+import IconDeviceDesktop from "@tabler/icons-react/dist/esm/icons/IconDeviceDesktop.mjs";
+import IconDownload from "@tabler/icons-react/dist/esm/icons/IconDownload.mjs";
+import IconEraser from "@tabler/icons-react/dist/esm/icons/IconEraser.mjs";
+import IconGauge from "@tabler/icons-react/dist/esm/icons/IconGauge.mjs";
+import IconHistory from "@tabler/icons-react/dist/esm/icons/IconHistory.mjs";
+import IconLayoutGrid from "@tabler/icons-react/dist/esm/icons/IconLayoutGrid.mjs";
+import IconLayoutRows from "@tabler/icons-react/dist/esm/icons/IconLayoutRows.mjs";
+import IconPencil from "@tabler/icons-react/dist/esm/icons/IconPencil.mjs";
+import IconPhoto from "@tabler/icons-react/dist/esm/icons/IconPhoto.mjs";
+import IconPlayerPlay from "@tabler/icons-react/dist/esm/icons/IconPlayerPlay.mjs";
+import IconPointer from "@tabler/icons-react/dist/esm/icons/IconPointer.mjs";
+import IconResize from "@tabler/icons-react/dist/esm/icons/IconResize.mjs";
+import IconRotate from "@tabler/icons-react/dist/esm/icons/IconRotate.mjs";
+import IconSignature from "@tabler/icons-react/dist/esm/icons/IconSignature.mjs";
+import IconSunMoon from "@tabler/icons-react/dist/esm/icons/IconSunMoon.mjs";
 import * as Twoslash from "fumadocs-twoslash/ui";
 import { Cards, Card as FumadocsCard } from "fumadocs-ui/components/card";
 import { Tab, Tabs } from "fumadocs-ui/components/tabs";

@@ -26,7 +26,9 @@ export default defineConfig({
 		},
 		{
 			name: "react-sketch-canvas:generated-docs",
-			apply: "build",
+			// React Router runs a client build and then an SSR build. Both read the
+			// same generated pages, so only the client build needs to write them.
+			apply: (_, { command, isSsrBuild }) => command === "build" && !isSsrBuild,
 			async buildStart() {
 				await generateApiDocs();
 				await generateMarkdownPages();
