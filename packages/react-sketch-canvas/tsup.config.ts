@@ -6,7 +6,7 @@ export default defineConfig((options) => {
 	return {
 		entry: ["src/index.tsx"],
 		sourcemap: !isProdEnv,
-		format: isProdEnv ? ["esm", "cjs", "iife"] : ["esm"],
+		format: isProdEnv ? ["esm", "cjs"] : ["esm"],
 		dts: true,
 		minify: isProdEnv,
 		watch: !isProdEnv,
