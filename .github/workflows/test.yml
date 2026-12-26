@@ -5,66 +5,96 @@ on:
   pull_request:
     branches: [main, "release-*"]
 
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
 
 jobs:
-  build:
-    name: Build, lint, and test on Node ${{ matrix.node }} and ${{ matrix.os }}
-    runs-on: ${{ matrix.os }}
-    strategy:
-      matrix:
-        node: ["22.x"]
-        os: [ubuntu-24.04]
-
+  check:
+    name: Lint and unit tests
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
 
-      - uses: pnpm/action-setup@v4
-        name: Install pnpm
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
 
-      - name: Use Node ${{ matrix.node }}
+      - name: Use Node 22.x
         uses: actions/setup-node@v4
         with:
-          node-version: ${{ matrix.node }}
-          cache: pnpm
+          node-version: 22.x
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Cache Playwright browsers
-        id: playwright-cache
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/ms-playwright
-          key: ${{ matrix.os }}-playwright-${{ hashFiles('pnpm-lock.yaml') }}
-
-      - name: Install Playwright system dependencies
-        run: pnpm --filter react-sketch-canvas exec playwright install-deps chromium firefox
-
-      - name: Install Playwright browsers
-        if: steps.playwright-cache.outputs.cache-hit != 'true'
-        run: pnpm --filter react-sketch-canvas exec playwright install chromium firefox
-
       - name: Lint
         run: pnpm lint
-
-      - name: Build
-        run: pnpm build
 
       - name: Unit tests
         run: pnpm test:unit
 
-      - name: Component tests
-        run: pnpm test:ct
+  build:
+    name: Build library and docs
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
 
-      - name: E2E tests
-        run: pnpm test:e2e
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Use Node 22.x
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm build
+
+  # Both suites bundle the library from src/, so they don't wait for the build.
+  playwright:
+    name: Playwright ${{ matrix.suite }} (${{ matrix.browser }})
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [ct, e2e]
+        browser: [chromium, firefox]
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Use Node 22.x
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # Uncached on purpose: downloading takes a few seconds, while saving the
+      # cache alone took ~5s and entries rarely outlive GitHub's 7-day eviction.
+      # The runner image already ships the system libraries these browsers need,
+      # and Playwright names any missing library at launch.
+      - name: Install Playwright browser
+        run: pnpm --filter react-sketch-canvas exec playwright install --only-shell ${{ matrix.browser }}
+
+      - name: Run tests
+        run: pnpm test:${{ matrix.suite }} --project=${{ matrix.browser }}
 
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: playwright-report
+          name: playwright-report-${{ matrix.suite }}-${{ matrix.browser }}
           path: packages/react-sketch-canvas/playwright-report/
           retention-days: 30
